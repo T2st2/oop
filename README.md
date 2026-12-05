@@ -1,23 +1,23 @@
 # oop
 객체프 5조
 
-<Main>
+Main
 프로그램의 시작
 로그인 회원가입 종료를 보여줌
 로그인에 성공하면 BookMenu.run 을 호출하고 로그아웃하면 첫 화면으로 돌아옴
 
-<Login>
+Login
 로그인과 회원 가입
 입력을 받은 결과를 UserRepository 에 요청한 뒤 결과를 보여줌
 
 <User>
 사용자 공통 정보를 정의하는 추상클래스, 아이디 비번 이름을 private 필드로 갖고 하위 클래스가 showUserType()을 구현
 
-<Member>
+Member
 User를 상속하는 일반회원 클래스.
 공통 정보는 부모클래스에서 관리하고, showUserType()을 호출하면 일반회원입니다를 출력.
 
-<UserRepository>
+UserRepository
 회원 정보를 저장하고 인증
 가입 시 중복 아이디 검사
 아이디 이름 비번을 members.properties에 저장
