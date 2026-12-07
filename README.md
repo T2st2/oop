@@ -1,47 +1,104 @@
-# oop
+# 회원 관리 기능 및 객체지향 프로그래밍 원리 적용
 
-# Main
-프로그램의 시작
-로그인 회원가입 종료를 보여줌
-로그인에 성공하면 BookMenu.run 을 호출하고 로그아웃하면 첫 화면으로 돌아옴
+### 1. 클래스별 역할 및 주요 기능
 
-# Login
-로그인과 회원 가입
-입력을 받은 결과를 UserRepository 에 요청한 뒤 결과를 보여줌
+**1.1 Main.java**
 
-# User
-사용자 공통 정보를 정의하는 추상클래스, 아이디 비번 이름을 private 필드로 갖고 하위 클래스가 showUserType()을 구현
+프로그램의 시작점으로, 로그인, 회원가입, 프로그램 종료 메뉴를 제공한다. 로그인에 성공하면 `BookMenu.run()` 메서드를 호출하여 도서 관리 메뉴로 이동하며, 로그아웃 시 초기 화면으로 돌아오도록 프로그램의 전체적인 실행 흐름을 제어한다.
 
-# Member
-User를 상속하는 일반회원 클래스.
-공통 정보는 부모클래스에서 관리하고, showUserType()을 호출하면 일반회원입니다를 출력.
+**1.2 Login.java**
 
-# UserRepository
-회원 정보를 저장하고 인증
-가입 시 중복 아이디 검사
-아이디 이름 비번을 members.properties에 저장
-로그인할 땐 입력한 비번의 해시를 계산해 저장된 값과 비교
+사용자의 로그인 및 회원가입에 필요한 정보를 입력받는 클래스이다. 입력받은 정보를 `UserRepository`에 전달하여 회원가입 및 로그인 인증을 요청하고, 처리 결과를 사용자에게 출력한다. 사용자와 회원 정보 저장소 사이의 연결 역할을 수행한다.
 
+**1.3 User.java**
 
-# <은닉성>
-User - private String id, pssword, name
-외부 클래스는 필드에 직접 접근하지 못함
-getId, getPassword, getName 을 통해 값을 읽는다.
+사용자의 공통 속성과 기능을 정의하는 추상 클래스이다. 아이디(id), 비밀번호(password), 이름(name)을 `private` 필드로 선언하여 외부에서 직접 접근하지 못하도록 한다. 또한, 추상 메서드인 `showUserType()`을 정의하여 하위 클래스에서 사용자 유형에 따른 동작을 구현하도록 설계하였다.
 
-# <상속성>
-Member - public class Member extends User 와 super(id, password, name)
-Member는 User가 정의한 공통 정보와 getter를 재사용함.
-생성할 땐 super로 부모 생성자를 호출하여 아이디와 비번 이름을 초기화함.
+**1.4 Member.java**
 
-# <다형성>
-Login - User member = new Member(id,password,name); 
-UserRepository - ArrayList<User>
-실제 객체는 Member지만 로그인과 저장소 코드는 부모 타입인 User로 다룸.
-Main에서도 로그인 결과를 User loginUser로 받아 아이디와 이름을 사용.
+`User` 클래스를 상속받는 일반 회원 클래스이다. 사용자의 공통 속성과 기능을 부모 클래스로부터 상속받아 재사용하며, `showUserType()` 메서드를 오버라이딩(Overriding)하여 호출 시 일반 회원임을 출력하도록 구현하였다.
 
+**1.5 UserRepository.java**
 
-# <추상성>
-User - ublic abstract class User 와 public abstract void showUserType
-User는 모든 사용자 유형이 showUserType()을 제공해야 한다는 규약을 정의.
-구체적인 동장은Member가 @override로 구현, 호출되면 일반 회원입니다를 출력.
+회원 정보의 저장 및 관리와 로그인 인증을 담당하는 클래스이다. 회원가입 시 기존 회원 정보와 비교하여 아이디의 중복 여부를 검사하며, 회원의 아이디, 이름, 비밀번호 해시값을 `members.properties` 파일에 저장한다.
 
+로그인 시에는 사용자가 입력한 비밀번호의 해시값을 계산하고, 저장된 해시값과 비교하여 인증을 수행한다. 파일 기반의 데이터 저장 방식을 사용하여 별도의 데이터베이스 없이도 프로그램 종료 후 회원 정보를 유지할 수 있도록 구현하였다.
+
+### 2. 객체지향 프로그래밍의 핵심 원리 적용
+
+#### 2.1 은닉성 (Encapsulation)
+
+**적용 클래스: User.java**
+
+**적용 코드**
+- `private String id`
+- `private String password`
+- `private String name`
+- `getId()`, `getPassword()`, `getName()`
+
+사용자의 아이디, 비밀번호, 이름을 `private` 접근 제어자를 사용하여 선언하였다. 이를 통해 외부 클래스에서 객체의 내부 필드에 직접 접근하거나 수정하는 것을 제한하였다.
+
+외부 클래스에서 회원 정보가 필요한 경우 Getter 메서드인 `getId()`, `getPassword()`, `getName()`을 통해 값을 읽도록 구현하였다.
+
+이를 통해 객체의 내부 상태를 보호하고, 정해진 메서드를 통해서만 회원 정보에 접근하도록 하여 은닉성을 적용하였다.
+
+#### 2.2 상속성 (Inheritance)
+
+**적용 클래스: User.java, Member.java**
+
+**적용 코드**
+- `public class Member extends User`
+- `super(id, password, name)`
+
+`Member` 클래스는 `extends` 키워드를 사용하여 `User` 클래스를 상속받는다.
+
+`User` 클래스에서 정의한 공통 속성과 Getter 메서드를 `Member` 클래스에서 재사용하며, 객체 생성 시 `super()`를 통해 부모 클래스의 생성자를 호출하여 아이디, 비밀번호, 이름을 초기화한다.
+
+이를 통해 중복 코드의 작성을 줄이고 코드의 재사용성을 향상시켰다. 또한, 향후 관리자와 같은 새로운 사용자 유형을 추가할 경우 `User` 클래스를 상속받아 확장할 수 있도록 설계하였다.
+
+#### 2.3 다형성 (Polymorphism)
+
+**적용 클래스: Login.java, UserRepository.java, Main.java**
+
+**적용 코드**
+- `User member = new Member(id, password, name);`
+- `User` 타입을 사용하는 `ArrayList`
+- `User loginUser`
+
+`Login` 클래스에서는 실제 생성되는 객체가 `Member` 타입임에도 불구하고, 부모 클래스인 `User` 타입의 참조 변수로 객체를 관리하도록 구현하였다.
+
+`UserRepository`에서도 회원 객체를 부모 클래스인 `User` 타입으로 관리하며, `Main` 클래스에서는 로그인에 성공한 회원 객체를 `User loginUser`로 전달받아 아이디와 이름을 사용한다.
+
+이와 같이 하위 클래스의 객체를 상위 클래스의 타입으로 처리함으로써 특정 사용자 유형에 대한 의존성을 줄였다. 향후 새로운 사용자 유형이 추가되더라도 공통된 `User` 타입을 통해 객체를 관리할 수 있도록 다형성을 적용하였다.
+
+#### 2.4 추상성 (Abstraction)
+
+**적용 클래스: User.java, Member.java**
+
+**적용 코드**
+- `public abstract class User`
+- `public abstract void showUserType();`
+- `@Override`
+
+`User` 클래스를 `abstract` 키워드를 사용하여 추상 클래스로 선언하고, 모든 사용자 유형이 공통적으로 갖추어야 하는 속성과 기능을 정의하였다.
+
+또한, `showUserType()`을 추상 메서드로 선언하여 구체적인 구현 내용은 하위 클래스에서 정의하도록 설계하였다.
+
+`Member` 클래스에서는 `@Override`를 사용하여 해당 메서드를 재정의하였으며, 메서드 호출 시 일반 회원임을 출력하도록 구현하였다.
+
+이를 통해 사용자의 공통적인 특성과 기능은 상위 클래스에서 정의하고, 사용자 유형에 따른 구체적인 동작은 하위 클래스에서 구현하도록 하여 추상성을 적용하였다.
+
+### 3. 객체지향 설계 적용 결과
+
+회원 관리 기능을 구현하는 과정에서 각 클래스의 역할과 책임을 분리하고, 객체지향 프로그래밍의 4대 핵심 원리인 은닉성, 상속성, 다형성, 추상성을 적용하였다.
+
+| 객체지향 원리 | 주요 적용 클래스 | 적용 효과 |
+|---|---|---|
+| 은닉성 | User | 객체의 내부 상태 보호 및 직접 접근 제한 |
+| 상속성 | User, Member | 코드 중복 감소 및 재사용성 향상 |
+| 다형성 | Login, UserRepository, Main | 상위 타입을 활용한 객체 관리 및 확장성 확보 |
+| 추상성 | User, Member | 공통 기능 정의 및 구체적인 구현 분리 |
+
+또한, 프로그램 실행 제어, 사용자 입력 처리, 사용자 정보 정의, 회원 정보 저장 및 인증 기능을 각각의 클래스로 분리하여 유지보수성과 코드의 가독성을 향상시켰다.
+
+이러한 객체지향 설계를 바탕으로 향후 새로운 사용자 유형이나 회원 관리 기능을 추가할 때 기존 코드의 변경을 최소화할 수 있는 구조를 마련하였다.
